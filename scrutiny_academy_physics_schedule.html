@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scrutiny Academy | Physics Class 10 — Course Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #b8dff0;
+    --sky-light: #dff0fa;
+    --sky-dark: #7ab8d4;
+    --ink: #1a2230;
+    --ink-soft: #3a4a5c;
+    --cream: #f4f9fc;
+    --accent: #2176ae;
+    --accent2: #e05c3a;
+    --gold: #c9933a;
+    --white: #ffffff;
+    --border: #cce3f0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(145deg, #0d1f2d 0%, #153552 45%, #1a4a6e 100%);
+    color: var(--white);
+    padding: 60px 24px 80px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(184,223,240,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(33,118,174,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(184,223,240,0.15) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .logo-circle {
+    width: 120px;
+    height: 120px;
+    background: var(--sky-light);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 6px rgba(184,223,240,0.25), 0 20px 50px rgba(0,0,0,0.4);
+    animation: floatLogo 3s ease-in-out infinite;
+  }
+  @keyframes floatLogo {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .logo-sa {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .logo-sa span { font-size: 28px; }
+  .logo-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(184,223,240,0.15);
+    border: 1px solid rgba(184,223,240,0.35);
+    color: var(--sky);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 7vw, 58px);
+    font-weight: 900;
+    line-height: 1.1;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 10px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--sky);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 36px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--sky);
+    display: block;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.22s ease;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-yt {
+    background: #ff0000;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(255,0,0,0.35);
+  }
+  .btn-yt:hover { background: #cc0000; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,0,0,0.45); }
+  .btn-revision {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(33,118,174,0.4);
+  }
+  .btn-revision:hover { background: #1a5f8e; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(33,118,174,0.5); }
+
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ── WAVE ── */
+  .wave {
+    display: block;
+    width: 100%;
+    margin-bottom: -4px;
+    color: var(--cream);
+  }
+
+  /* ── INFO STRIP ── */
+  .info-strip {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 500;
+  }
+  .info-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .info-item .dot.red { background: var(--accent2); }
+  .info-item .dot.gold { background: var(--gold); }
+
+  /* ── MAIN CONTENT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  /* Chapter nav */
+  .chapter-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .ch-pill {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    color: var(--ink-soft);
+    padding: 7px 16px;
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-decoration: none;
+  }
+  .ch-pill:hover, .ch-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Chapter block */
+  .chapter-block {
+    margin-bottom: 40px;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #1a3a52 0%, #1e4d6e 100%);
+    border-radius: 14px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-header::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(184,223,240,0.07);
+  }
+  .ch-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--sky);
+    min-width: 42px;
+    text-align: center;
+  }
+  .ch-info {}
+  .ch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .ch-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* Lecture table */
+  .lecture-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+  }
+  .lecture-table thead th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    padding: 8px 16px;
+    text-align: left;
+  }
+  .lecture-table thead th:last-child { text-align: center; }
+
+  .lecture-row {
+    background: var(--white);
+    border-radius: 10px;
+    transition: all 0.18s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .lecture-row:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 18px rgba(33,118,174,0.12);
+  }
+  .lecture-row td {
+    padding: 13px 16px;
+    font-size: 13.5px;
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+  }
+  .lecture-row td:first-child {
+    border-left: 1px solid transparent;
+    border-radius: 10px 0 0 10px;
+    width: 48px;
+    text-align: center;
+  }
+  .lecture-row td:last-child {
+    border-right: 1px solid transparent;
+    border-radius: 0 10px 10px 0;
+    text-align: center;
+  }
+  .lecture-row:hover td {
+    border-color: rgba(33,118,174,0.15);
+  }
+
+  .sno {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(33,118,174,0.08);
+    border-radius: 6px;
+    padding: 4px 8px;
+    display: inline-block;
+  }
+  .topic-text {
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .date-badge {
+    display: inline-block;
+    background: rgba(33,118,174,0.08);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .date-badge.past {
+    background: rgba(201,147,58,0.1);
+    color: var(--gold);
+  }
+  .date-badge.soon {
+    background: rgba(33,118,174,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(33,118,174,0.25);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #0d1f2d;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 36px 24px;
+    font-size: 13px;
+  }
+  .footer a { color: var(--sky); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--sky-light);
+    margin-bottom: 8px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 14px 0 8px;
+  }
+
+  @media (max-width: 600px) {
+    .lecture-table thead { display: none; }
+    .lecture-row { display: block; padding: 12px 16px; border-radius: 10px; margin-bottom: 6px; }
+    .lecture-row td { display: block; padding: 4px 0; border: none !important; border-radius: 0 !important; }
+    .lecture-row td:first-child { text-align: left; }
+    .lecture-row td:last-child { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+
+  <div class="logo-wrap">
+    <div class="logo-circle">
+      <div class="logo-sa">S<span>A</span></div>
+      <div class="logo-name">Scrutiny academy</div>
+    </div>
+  </div>
+
+  <div class="hero-badge">SSC Class 10 · 2027 Boards</div>
+  <h1>Physics<br><em>Course Schedule</em></h1>
+  <p class="hero-sub">Daily free lectures on YouTube · Complete syllabus coverage</p>
+
+  <div class="hero-stats">
+    <div class="stat-pill">
+      <span class="stat-num">141</span>
+      <span class="stat-label">Lectures</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num">12</span>
+      <span class="stat-label">Chapters</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num">1 Jun</span>
+      <span class="stat-label">Start Date</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-num">19 Oct</span>
+      <span class="stat-label">Completion</span>
+    </div>
+  </div>
+
+  <div class="cta-group">
+    <a class="btn btn-yt" href="https://youtube.com/@scrutinyacademy?si=90LsNm0Dklif7rqs" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.75 15.5v-7l6.25 3.5-6.25 3.5z"/></svg>
+      Watch on YouTube
+    </a>
+    <a class="btn btn-revision" href="https://scrutinyacademy.github.io/SCRUTINY-ACADEMY-CLASS-10-RAPID-REVISION-2026/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Revision Sheets & MCQs
+    </a>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <path d="M0 48 C360 0 1080 0 1440 48 L1440 48 L0 48Z" fill="#f4f9fc"/>
+</svg>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-item"><span class="dot"></span> Subject: Physics</div>
+  <div class="info-item"><span class="dot gold"></span> Board: SSC (Telangana) · Class 10 · 2027</div>
+  <div class="info-item"><span class="dot red"></span> Daily new lecture uploaded at 7 PM</div>
+  <div class="info-item"><span class="dot"></span> Free · No login required</div>
+</div>
+
+<!-- CHAPTER NAV -->
+<div class="container">
+  <div class="chapter-nav">
+    <a class="ch-pill" href="#ch1">Ch 1: Reflection</a>
+    <a class="ch-pill" href="#ch2">Ch 2: Chemical Eq.</a>
+    <a class="ch-pill" href="#ch3">Ch 3: Acids & Bases</a>
+    <a class="ch-pill" href="#ch4">Ch 4: Refraction</a>
+    <a class="ch-pill" href="#ch5">Ch 5: Human Eye</a>
+    <a class="ch-pill" href="#ch6">Ch 6: Atom</a>
+    <a class="ch-pill" href="#ch7">Ch 7: Periodic Table</a>
+    <a class="ch-pill" href="#ch8">Ch 8: Bonding</a>
+    <a class="ch-pill" href="#ch9">Ch 9: Electric Current</a>
+    <a class="ch-pill" href="#ch10">Ch 10: Electromagnetism</a>
+    <a class="ch-pill" href="#ch11">Ch 11: Metallurgy</a>
+    <a class="ch-pill" href="#ch12">Ch 12: Carbon</a>
+  </div>
+
+  <!-- CHAPTER 1 -->
+  <div class="chapter-block" id="ch1">
+    <div class="chapter-header">
+      <div class="ch-num">1</div>
+      <div class="ch-info">
+        <div class="ch-title">Reflection of Light at Curved Surfaces</div>
+        <div class="ch-meta">1 Jun – 7 Jun 2026 · 7 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">01</span></td><td class="topic-text">1.1 Reflection of light by spherical mirrors</td><td><span class="date-badge">01 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">02</span></td><td class="topic-text">1.2 Ray diagrams – Image formation by concave mirror</td><td><span class="date-badge">02 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">03</span></td><td class="topic-text">1.3 Ray Diagrams – Image formation by convex mirror</td><td><span class="date-badge">03 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">04</span></td><td class="topic-text">1.4 Derivation of mirror formula for spherical mirrors</td><td><span class="date-badge">04 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">05</span></td><td class="topic-text">1.5 Sign convention for parameters related to the mirror equation</td><td><span class="date-badge">05 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">06</span></td><td class="topic-text">1.6 Magnification (m)</td><td><span class="date-badge">06 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">07</span></td><td class="topic-text">1.7 Making of solar cooker</td><td><span class="date-badge">07 Jun 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 2 -->
+  <div class="chapter-block" id="ch2">
+    <div class="chapter-header">
+      <div class="ch-num">2</div>
+      <div class="ch-info">
+        <div class="ch-title">Chemical Equations</div>
+        <div class="ch-meta">8 Jun – 10 Jun 2026 · 3 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">08</span></td><td class="topic-text">Introduction to Chemical Equations</td><td><span class="date-badge">08 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">09</span></td><td class="topic-text">2.1 Chemical Equations</td><td><span class="date-badge">09 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">10</span></td><td class="topic-text">2.2 Making Chemical Equations more informative</td><td><span class="date-badge">10 Jun 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 3 -->
+  <div class="chapter-block" id="ch3">
+    <div class="chapter-header">
+      <div class="ch-num">3</div>
+      <div class="ch-info">
+        <div class="ch-title">Acids, Bases and Salts</div>
+        <div class="ch-meta">11 Jun – 18 Jun 2026 · 8 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">11</span></td><td class="topic-text">3.1 Chemical properties of Acids and Bases</td><td><span class="date-badge">11 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">12</span></td><td class="topic-text">3.2 Neutralization reaction</td><td><span class="date-badge">12 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">13</span></td><td class="topic-text">3.3 Properties of Bases</td><td><span class="date-badge">13 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">14</span></td><td class="topic-text">3.4 Do acids produce ions only in aqueous solution?</td><td><span class="date-badge">14 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">15</span></td><td class="topic-text">3.5 What do you observe when water is mixed with acid or base?</td><td><span class="date-badge">15 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">16</span></td><td class="topic-text">3.6 Strength of acids or bases</td><td><span class="date-badge">16 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">17</span></td><td class="topic-text">3.7 Salts</td><td><span class="date-badge">17 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">18</span></td><td class="topic-text">3.8 Removing water of crystallisation</td><td><span class="date-badge">18 Jun 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 4 -->
+  <div class="chapter-block" id="ch4">
+    <div class="chapter-header">
+      <div class="ch-num">4</div>
+      <div class="ch-info">
+        <div class="ch-title">Refraction of Light at Curved Surfaces</div>
+        <div class="ch-meta">19 Jun – 25 Jun 2026 · 7 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">19</span></td><td class="topic-text">4.1 Refraction of light at a curved surface</td><td><span class="date-badge">19 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">20</span></td><td class="topic-text">4.2 Lenses</td><td><span class="date-badge">20 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">21</span></td><td class="topic-text">4.2.1 Focal length of the lens</td><td><span class="date-badge">21 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">22</span></td><td class="topic-text">4.2.3 Rules to draw ray diagrams for image formation by lenses</td><td><span class="date-badge">22 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">23</span></td><td class="topic-text">4.3 Lens formula</td><td><span class="date-badge">23 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">24</span></td><td class="topic-text">4.4 Magnification</td><td><span class="date-badge">24 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">25</span></td><td class="topic-text">4.5 Lens maker's formula</td><td><span class="date-badge">25 Jun 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 5 -->
+  <div class="chapter-block" id="ch5">
+    <div class="chapter-header">
+      <div class="ch-num">5</div>
+      <div class="ch-info">
+        <div class="ch-title">Human Eye and Colourful World</div>
+        <div class="ch-meta">26 Jun – 6 Jul 2026 · 11 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">26</span></td><td class="topic-text">5.1 Least distance of distinct vision</td><td><span class="date-badge">26 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">27</span></td><td class="topic-text">5.2 Structure of human eye</td><td><span class="date-badge">27 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">28</span></td><td class="topic-text">5.3 Defects of Vision</td><td><span class="date-badge">28 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">29</span></td><td class="topic-text">5.3.1 Myopia</td><td><span class="date-badge">29 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">30</span></td><td class="topic-text">5.3.2 Hypermetropia</td><td><span class="date-badge">30 Jun 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">31</span></td><td class="topic-text">5.3.3 Presbyopia</td><td><span class="date-badge">01 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">32</span></td><td class="topic-text">5.4 Dispersion and Scattering of Light</td><td><span class="date-badge">02 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">33</span></td><td class="topic-text">5.4.1 Prism</td><td><span class="date-badge">03 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">34</span></td><td class="topic-text">5.4.2 Derivation of formula for refractive index of a prism</td><td><span class="date-badge">04 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">35</span></td><td class="topic-text">5.4.3 Dispersion of Light</td><td><span class="date-badge">05 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">36</span></td><td class="topic-text">5.4.4 Scattering of Light</td><td><span class="date-badge">06 Jul 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 6 -->
+  <div class="chapter-block" id="ch6">
+    <div class="chapter-header">
+      <div class="ch-num">6</div>
+      <div class="ch-info">
+        <div class="ch-title">Structure of Atom</div>
+        <div class="ch-meta">7 Jul – 12 Jul 2026 · 6 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">37</span></td><td class="topic-text">6.1 Spectrum</td><td><span class="date-badge">07 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">38</span></td><td class="topic-text">6.2 Bohr's model of hydrogen atom and its limitations</td><td><span class="date-badge">08 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">39</span></td><td class="topic-text">6.3 Bohr-Sommerfeld model of an atom</td><td><span class="date-badge">09 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">40</span></td><td class="topic-text">6.4 Quantum mechanical model of an atom</td><td><span class="date-badge">10 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">41</span></td><td class="topic-text">6.5 Quantum numbers</td><td><span class="date-badge">11 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">42</span></td><td class="topic-text">6.6 Electronic Configuration</td><td><span class="date-badge">12 Jul 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 7 -->
+  <div class="chapter-block" id="ch7">
+    <div class="chapter-header">
+      <div class="ch-num">7</div>
+      <div class="ch-info">
+        <div class="ch-title">Classification of Elements — The Periodic Table</div>
+        <div class="ch-meta">13 Jul – 28 Jul 2026 · 16 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">43</span></td><td class="topic-text">7.1 Need for arrangement of elements in an organised manner</td><td><span class="date-badge">13 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">44</span></td><td class="topic-text">7.2 Dobereiner's law of Triads</td><td><span class="date-badge">14 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">45</span></td><td class="topic-text">7.3 Newlands' law of Octaves</td><td><span class="date-badge">15 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">46</span></td><td class="topic-text">7.4 Mendeleeff's Periodic Table</td><td><span class="date-badge">16 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">47</span></td><td class="topic-text">7.5 Modern Periodic Table</td><td><span class="date-badge">17 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">48</span></td><td class="topic-text">7.5.1 Positions of elements in the Modern Periodic Table</td><td><span class="date-badge">18 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">49</span></td><td class="topic-text">7.5.2 Groups</td><td><span class="date-badge">19 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">50</span></td><td class="topic-text">7.5.3 Periods</td><td><span class="date-badge">20 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">51</span></td><td class="topic-text">7.5.4 Metals and Non-metals</td><td><span class="date-badge">21 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">52</span></td><td class="topic-text">7.5.5 Periodic properties of the elements in the modern table</td><td><span class="date-badge">22 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">53</span></td><td class="topic-text">7.6 Properties of elements and their trends in Groups and Periods</td><td><span class="date-badge">23 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">54</span></td><td class="topic-text">7.6.2 Atomic radius</td><td><span class="date-badge">24 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">55</span></td><td class="topic-text">7.6.3 Ionization Energy or Ionization Potential</td><td><span class="date-badge">25 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">56</span></td><td class="topic-text">7.6.4 Electron affinity — Electron gain enthalpy</td><td><span class="date-badge">26 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">57</span></td><td class="topic-text">7.6.5 Electronegativity</td><td><span class="date-badge">27 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">58</span></td><td class="topic-text">7.6.6 Metallic and Non-Metallic Properties</td><td><span class="date-badge">28 Jul 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 8 -->
+  <div class="chapter-block" id="ch8">
+    <div class="chapter-header">
+      <div class="ch-num">8</div>
+      <div class="ch-info">
+        <div class="ch-title">Chemical Bonding</div>
+        <div class="ch-meta">29 Jul – 8 Aug 2026 · 11 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">59</span></td><td class="topic-text">8.1 Lewis symbols (or) Lewis dot structures</td><td><span class="date-badge">29 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">60</span></td><td class="topic-text">8.2 Electronic theory of valence by Lewis and Kossel</td><td><span class="date-badge">30 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">61</span></td><td class="topic-text">8.3 Octet rule</td><td><span class="date-badge">31 Jul 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">62</span></td><td class="topic-text">8.4 Ionic and Covalent bonds</td><td><span class="date-badge">01 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">63</span></td><td class="topic-text">8.4.2 Covalent bond</td><td><span class="date-badge">02 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">64</span></td><td class="topic-text">8.4.3 Bond lengths and Bond energies of covalent bonds</td><td><span class="date-badge">03 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">65</span></td><td class="topic-text">8.5 Draw backs of electronic theory of valence</td><td><span class="date-badge">04 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">66</span></td><td class="topic-text">8.6 Valence shell electron pair repulsion theory</td><td><span class="date-badge">05 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">67</span></td><td class="topic-text">8.7 Valence bond theory</td><td><span class="date-badge">06 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">68</span></td><td class="topic-text">8.8 Valence bond theory — Hybridisation</td><td><span class="date-badge">07 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">69</span></td><td class="topic-text">8.9 Properties of ionic and covalent compounds</td><td><span class="date-badge">08 Aug 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 9 -->
+  <div class="chapter-block" id="ch9">
+    <div class="chapter-header">
+      <div class="ch-num">9</div>
+      <div class="ch-info">
+        <div class="ch-title">Electric Current</div>
+        <div class="ch-meta">9 Aug – 25 Aug 2026 · 17 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">70</span></td><td class="topic-text">9.1 Electric current</td><td><span class="date-badge">09 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">71</span></td><td class="topic-text">9.2 Potential Difference</td><td><span class="date-badge">10 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">72</span></td><td class="topic-text">9.3 Electromotive force (emf)</td><td><span class="date-badge">11 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">73</span></td><td class="topic-text">9.4 Ohm's law</td><td><span class="date-badge">12 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">74</span></td><td class="topic-text">9.5 Electric shock</td><td><span class="date-badge">13 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">75</span></td><td class="topic-text">9.6.1 Temperature and resistance</td><td><span class="date-badge">14 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">76</span></td><td class="topic-text">9.6.2 Nature of material and resistance</td><td><span class="date-badge">15 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">77</span></td><td class="topic-text">9.6.3 Length of the conductor and resistance</td><td><span class="date-badge">16 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">78</span></td><td class="topic-text">9.6.4 Cross-section area and resistance</td><td><span class="date-badge">17 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">79</span></td><td class="topic-text">9.7 Electric Circuits</td><td><span class="date-badge">18 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">80</span></td><td class="topic-text">9.7.1 Series connection of resistors</td><td><span class="date-badge">19 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">81</span></td><td class="topic-text">9.7.2 Parallel Connection of resistors</td><td><span class="date-badge">20 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">82</span></td><td class="topic-text">9.8 Kirchhoff's laws</td><td><span class="date-badge">21 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">83</span></td><td class="topic-text">9.8.1 Junction Law</td><td><span class="date-badge">22 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">84</span></td><td class="topic-text">9.8.2 Loop Law</td><td><span class="date-badge">23 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">85</span></td><td class="topic-text">9.9 Electric power</td><td><span class="date-badge">24 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">86</span></td><td class="topic-text">9.10 Overload</td><td><span class="date-badge">25 Aug 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 10 -->
+  <div class="chapter-block" id="ch10">
+    <div class="chapter-header">
+      <div class="ch-num">10</div>
+      <div class="ch-info">
+        <div class="ch-title">Electromagnetism</div>
+        <div class="ch-meta">26 Aug – 10 Sep 2026 · 16 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">87</span></td><td class="topic-text">10.1 Oersted experiment</td><td><span class="date-badge">26 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">88</span></td><td class="topic-text">10.2 Magnetic Field</td><td><span class="date-badge">27 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">89</span></td><td class="topic-text">10.2.1 Lines of magnetic field</td><td><span class="date-badge">28 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">90</span></td><td class="topic-text">10.2.2 Magnetic flux — Magnetic flux density</td><td><span class="date-badge">29 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">91</span></td><td class="topic-text">10.3.1 Magnetic field due to straight wire carrying current</td><td><span class="date-badge">30 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">92</span></td><td class="topic-text">10.3.2 Magnetic field due to circular coil</td><td><span class="date-badge">31 Aug 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">93</span></td><td class="topic-text">10.3.3 Magnetic field due to solenoid</td><td><span class="date-badge">01 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">94</span></td><td class="topic-text">10.4 Magnetic Force on Moving Charge and Current Carrying Wire</td><td><span class="date-badge">02 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">95</span></td><td class="topic-text">10.4.1 Electric Motor</td><td><span class="date-badge">03 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">96</span></td><td class="topic-text">10.5 Electromagnetic induction</td><td><span class="date-badge">04 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">97</span></td><td class="topic-text">10.5.1 Faraday's Law</td><td><span class="date-badge">05 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">98</span></td><td class="topic-text">10.5.2 Lenz Law</td><td><span class="date-badge">06 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">99</span></td><td class="topic-text">10.5.3 Derivation of Faraday's Law</td><td><span class="date-badge">07 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">100</span></td><td class="topic-text">10.5.4 Applications of Faraday's law of electromagnetic induction</td><td><span class="date-badge">08 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">101</span></td><td class="topic-text">10.5.5 Magnetic Levitation</td><td><span class="date-badge">09 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">102</span></td><td class="topic-text">10.5.6 Electric Generator and Alternating / Direct Currents</td><td><span class="date-badge">10 Sep 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 11 -->
+  <div class="chapter-block" id="ch11">
+    <div class="chapter-header">
+      <div class="ch-num">11</div>
+      <div class="ch-info">
+        <div class="ch-title">Principles of Metallurgy</div>
+        <div class="ch-meta">11 Sep – 18 Sep 2026 · 8 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">103</span></td><td class="topic-text">11.1 Occurrence of the metals in nature</td><td><span class="date-badge">11 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">104</span></td><td class="topic-text">11.2 Extraction of metals from the ores</td><td><span class="date-badge">12 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">105</span></td><td class="topic-text">11.2.1 Concentration or Dressing of the ore</td><td><span class="date-badge">13 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">106</span></td><td class="topic-text">11.2.2 Extraction of crude metal from the ore</td><td><span class="date-badge">14 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">107</span></td><td class="topic-text">11.2.3 Purification of the crude metal</td><td><span class="date-badge">15 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">108</span></td><td class="topic-text">11.3 Corrosion</td><td><span class="date-badge">16 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">109</span></td><td class="topic-text">11.3.1 Prevention of corrosion</td><td><span class="date-badge">17 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">110</span></td><td class="topic-text">11.4 A few important processes used in metallurgy</td><td><span class="date-badge">18 Sep 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 12 -->
+  <div class="chapter-block" id="ch12">
+    <div class="chapter-header">
+      <div class="ch-num">12</div>
+      <div class="ch-info">
+        <div class="ch-title">Carbon and its Compounds</div>
+        <div class="ch-meta">19 Sep – 19 Oct 2026 · 31 Lectures</div>
+      </div>
+    </div>
+    <table class="lecture-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr class="lecture-row"><td><span class="sno">111</span></td><td class="topic-text">Introduction to Carbon and its Compounds</td><td><span class="date-badge">19 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">112</span></td><td class="topic-text">12.1 Promotion of an electron</td><td><span class="date-badge">20 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">113</span></td><td class="topic-text">12.2 Hybridisation</td><td><span class="date-badge">21 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">114</span></td><td class="topic-text">12.2.1 sp² hybridisation</td><td><span class="date-badge">22 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">115</span></td><td class="topic-text">12.2.2 sp hybridisation</td><td><span class="date-badge">23 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">116</span></td><td class="topic-text">12.3 Allotropes of Carbon</td><td><span class="date-badge">24 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">117</span></td><td class="topic-text">12.4 Versatile nature of carbon</td><td><span class="date-badge">25 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">118</span></td><td class="topic-text">12.4.1 Catenation</td><td><span class="date-badge">26 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">119</span></td><td class="topic-text">12.5 Hydrocarbons</td><td><span class="date-badge">27 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">120</span></td><td class="topic-text">12.5.1 Open and closed chain hydrocarbons</td><td><span class="date-badge">28 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">121</span></td><td class="topic-text">12.5.2 Saturated and unsaturated hydrocarbons</td><td><span class="date-badge">29 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">122</span></td><td class="topic-text">12.6 Binding of carbon with other elements</td><td><span class="date-badge">30 Sep 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">123</span></td><td class="topic-text">12.7 Functional groups in carbon compounds</td><td><span class="date-badge">01 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">124</span></td><td class="topic-text">12.8 Isomerism</td><td><span class="date-badge">02 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">125</span></td><td class="topic-text">12.9 Homologous series</td><td><span class="date-badge">03 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">126</span></td><td class="topic-text">12.10 Nomenclature of organic compounds</td><td><span class="date-badge">04 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">127</span></td><td class="topic-text">12.11 Nomenclature — Rules</td><td><span class="date-badge">05 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">128</span></td><td class="topic-text">12.12 How to draw structure of a compound</td><td><span class="date-badge">06 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">129</span></td><td class="topic-text">12.13 Chemical properties of carbon compounds</td><td><span class="date-badge">07 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">130</span></td><td class="topic-text">12.13.1 Combustion reactions</td><td><span class="date-badge">08 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">131</span></td><td class="topic-text">12.13.2 Oxidation reactions</td><td><span class="date-badge">09 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">132</span></td><td class="topic-text">12.13.3 Addition reactions</td><td><span class="date-badge">10 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">133</span></td><td class="topic-text">12.13.4 Substitution reactions</td><td><span class="date-badge">11 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">134</span></td><td class="topic-text">12.14 Some important carbon compounds</td><td><span class="date-badge">12 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">135</span></td><td class="topic-text">12.14.1 Ethanol (Ethyl alcohol)</td><td><span class="date-badge">13 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">136</span></td><td class="topic-text">12.14.2 Ethanoic acid (Acetic acid / CH₃COOH)</td><td><span class="date-badge">14 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">137</span></td><td class="topic-text">Esterification Reactions</td><td><span class="date-badge">15 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">138</span></td><td class="topic-text">12.15 Soaps — Saponification and Micelles</td><td><span class="date-badge">16 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">139</span></td><td class="topic-text">5.1 Saponification reaction</td><td><span class="date-badge">17 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">140</span></td><td class="topic-text">12.15.2 Micelle</td><td><span class="date-badge">18 Oct 2026</span></td></tr>
+        <tr class="lecture-row"><td><span class="sno">141</span></td><td class="topic-text">12.15.3 Cleansing action of soap</td><td><span class="date-badge">19 Oct 2026</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Scrutiny Academy</div>
+  <p>Class 10 Physics · SSC Board 2027 · Free Daily Lectures</p>
+  <div class="footer-links">
+    <a href="https://youtube.com/@scrutinyacademy?si=90LsNm0Dklif7rqs" target="_blank">▶ YouTube Channel</a>
+    <a href="https://scrutinyacademy.github.io/SCRUTINY-ACADEMY-CLASS-10-RAPID-REVISION-2026/" target="_blank">📖 Revision Sheets & MCQs</a>
+    <a href="mailto:scrutinyacademy@gmail.com">✉ scrutinyacademy@gmail.com</a>
+  </div>
+  <p style="margin-top:10px;font-size:12px;">© 2026 Scrutiny Academy · All lectures free on YouTube · Course: 1 Jun – 19 Oct 2026</p>
+</footer>
+
+<script>
+  // Animate chapter blocks on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationDelay = '0s';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.chapter-block').forEach(b => observer.observe(b));
+</script>
+</body>
+</html>
